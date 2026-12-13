@@ -1,12 +1,11 @@
-import { APP_STORE_BADGE, APP_STORE_BADGE_ALT, IOS_CHANNEL, PRODUCT_DEFINITION, appStoreUrl } from './appLinks'
+import { APP_STORE_BADGE, APP_STORE_BADGE_ALT, IOS_CHANNEL, PRODUCT_DEFINITION, appStoreUrl, FAQ_PRICING_CAMPAIGN, guideWebUrl } from './appLinks'
 
 export type FaqItem = {
   question: string
   answer: string[]
   bullets?: string[]
-  // An optional button under the answer, for the one answer that has somewhere
-  // to send people (the App Store listing). With `badge`, the button is that
-  // image and `label` is its alt text; without it, `label` is the button text.
+  trialLinks?: { web: string; iphone?: string }
+  // A standalone badge or text link.
   link?: { href: string; label: string; badge?: string }
 }
 
@@ -188,7 +187,11 @@ export const FAQ: FaqItem[] = [
       "intori is $8.99 a month, or $59.99 a year.",
       "You get 21 days free, starting when you finish setup. You can start without entering a payment method. You choose whether to subscribe.",
       "On the web, choose a plan with at least 48 hours left and your first charge waits until your free days end. Cancel before then and you will not be charged. With less time left, web billing starts immediately. On iPhone, Apple bills when you confirm your purchase."
-    ]
+    ],
+    trialLinks: {
+      iphone: IOS_CHANNEL === 'appstore' ? appStoreUrl(FAQ_PRICING_CAMPAIGN.appStore) : undefined,
+      web: guideWebUrl(FAQ_PRICING_CAMPAIGN),
+    },
   },
   {
     question: "What do I get for my subscription?",

@@ -56,7 +56,8 @@ export type AppStoreSurface =
   | 'website-header' // "Get the app" in the site header
   | 'website-qr' // the desktop QR code beside the hero button
   | 'website-footer' // the footer link
-  | 'faq' // the FAQ answer
+  | 'faq' // iPhone availability answer
+  | 'faq-pricing'
   | 'picks' // the button on the things-to-do pages
   | 'picks-rdu-saturday'
   | 'picks-rdu-winter'
@@ -113,7 +114,8 @@ export const FARCASTER_FRAME_URL =
 
 export const RALEIGH_SATURDAY_CAMPAIGN = { web: 'guide_rdu_sat', appStore: 'picks-rdu-saturday' } as const
 export const RALEIGH_WINTER_CAMPAIGN = { web: 'guide_rdu_winter', appStore: 'picks-rdu-winter' } as const
-export type GuideCampaign = typeof RALEIGH_SATURDAY_CAMPAIGN | typeof RALEIGH_WINTER_CAMPAIGN
+export const FAQ_PRICING_CAMPAIGN = { web: 'faq_pricing', appStore: 'faq-pricing' } as const
+export type GuideCampaign = typeof FAQ_PRICING_CAMPAIGN | typeof RALEIGH_SATURDAY_CAMPAIGN | typeof RALEIGH_WINTER_CAMPAIGN
 
 export function guideWebUrl(campaign: GuideCampaign) {
   const url = new URL(APP_URL)

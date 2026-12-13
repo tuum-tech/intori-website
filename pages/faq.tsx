@@ -47,6 +47,20 @@ const FaqPage: NextPage = () => {
                           ))}
                         </ul>
                       )}
+                      {item.trialLinks && (
+                        <p className={styles.trialLinks}>
+                          Ready to try intori?{" "}
+                          {item.trialLinks.iphone ? (
+                            <>
+                              <a href={item.trialLinks.iphone}>Get the iPhone app on the App Store</a>
+                              {" or "}
+                              <a href={item.trialLinks.web}>open intori on the web</a>.
+                            </>
+                          ) : (
+                            <a href={item.trialLinks.web}>Open intori on the web.</a>
+                          )}
+                        </p>
+                      )}
                       {item.link && (
                         <p className={styles.faqAction}>
                           <a

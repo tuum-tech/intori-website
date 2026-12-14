@@ -1,6 +1,6 @@
 import QRCode from 'qrcode'
 
-import { IOS_CHANNEL, appStoreUrl } from './appLinks'
+import { IOS_CHANNEL, appStoreUrl, type AppStoreSurface } from './appLinks'
 
 // A scannable code for the iPhone destination, shown beside the App Store
 // badge on desktop, where the badge alone cannot install anything. Built on
@@ -19,12 +19,16 @@ export type AppStoreQr = { svg: string; scale: number }
 const QUIET_ZONE_MODULES = 4
 const ERROR_CORRECTION = 'M'
 
-let cached: Promise<AppStoreQr | null> | null = null
+const cached = new Map<AppStoreSurface, Promise<AppStoreQr | null>>()
 
-export function appStoreQr(): Promise<AppStoreQr | null> {
+// One code per surface, so App Analytics can tell a homepage scan from a
+// family-screen scan.
+export function appStoreQr(surface: AppStoreSurface = 'website-qr'): Promise<AppStoreQr | null> {
   if (IOS_CHANNEL !== 'appstore') return Promise.resolve(null)
-  cached ??= (async () => {
-    const url = appStoreUrl('website-qr')
+  const hit = cached.get(surface)
+  if (hit) return hit
+  const made = (async () => {
+    const url = appStoreUrl(surface)
     const modules = QRCode.create(url, { errorCorrectionLevel: ERROR_CORRECTION }).modules.size
     const svg = await QRCode.toString(url, {
       type: 'svg',
@@ -35,5 +39,6 @@ export function appStoreQr(): Promise<AppStoreQr | null> {
     })
     return { svg, scale: (modules + QUIET_ZONE_MODULES * 2) / modules }
   })().catch(() => null)
-  return cached
+  cached.set(surface, made)
+  return made
 }

@@ -52,6 +52,15 @@
   line-height: 1.6;
 }
 
+/* The Get intori step: badge and QR, then the web link, under the step body. */
+.get {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 16px;
+}
+
 .guides {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

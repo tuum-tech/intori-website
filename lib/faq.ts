@@ -47,12 +47,12 @@ export const FAQ: FaqItem[] = [
     question: "What is intori?",
     answer: [
       PRODUCT_DEFINITION,
-      "Tell intori what you enjoy. It brings you up to five picks a day, with the reason each one fits. It watches for local outings, time outdoors, sports, shows, live music, and places to eat."
+      "Tell intori who you are planning for. It brings you a short list of things to do near you, with the reason each one fits. It watches for local outings, time outdoors, sports, shows, live music, and places to eat."
     ]
   },
   {
     question: "Who is intori for?",
-    answer: ["Use intori to make plans for yourself, for two, or for your family. Pick Just me, Two of us, or Family in setup, then choose the interests you want intori to look for."]
+    answer: ["Use intori to make plans for yourself, for two, or for your family. Pick Just me, Two of us, or Family in setup. Follow teams, shows and artists anytime in Interests."]
   },
   {
     question: "Do I have to go looking for any of this?",
@@ -64,8 +64,8 @@ export const FAQ: FaqItem[] = [
   {
     question: "How does intori work?",
     answer: [
-      "Sign in with Apple or your email, and pick what you love. It takes a few taps for each, and you can add the rest anytime.",
-      "From then on, intori brings you up to five picks a day on Home, each with the reason it is there. Open a dated pick and choose Add to calendar to put it on your iPhone calendar. A flexible day, like good hours at the park, has Hold the day, which keeps it in intori until you choose a time. Now and then, after you add something, intori asks one quick question so the next picks fit a little better."
+      "Sign in with Apple or your email and say who you are planning for. intori shows a few outings coming up near you, and you save the ones you want.",
+      "From then on, Home keeps a short list of picks near you, each with the reason it is there. Save a dated pick and intori can remind you before it. Add it to your calendar right away, or anytime from Week. A flexible day, like good hours at the park, has Hold the day, which keeps it in intori until you choose a time. Every Save and every Not for me teaches intori what fits."
     ]
   },
   {
@@ -85,7 +85,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "How do I add a plan? What calendar access does intori use?",
     answer: [
-      "On iPhone, open a dated pick and choose Add to calendar. The first time, iPhone may ask you to allow intori to add events. Your chosen plan appears on your calendar and in intori’s Week.",
+      "On iPhone, open a dated pick and choose Save or Add to calendar. A saved plan stays in intori’s Week, where you can add it to your calendar anytime. The first time you add one, iPhone may ask you to allow intori to add events.",
       "intori uses add-only calendar permission on iPhone. Your existing events stay private. For a flexible plan, choose Hold the day and pick a time later."
     ]
   },
@@ -205,7 +205,7 @@ export const FAQ: FaqItem[] = [
     question: "What do I get for my subscription?",
     answer: [
       "intori watching what you follow, all year: every game, every new season, every tour date near you.",
-      "Up to five fresh picks a day, the ones you want on your calendar, reminders when you want them, and alerts when something you follow gets a new date. No ads, ever. You are the customer, so intori is built to be useful, not to keep you scrolling."
+      "Fresh picks near you, the ones you want saved and on your calendar, reminders when you want them, and alerts when something you follow gets a new date. No ads, ever. You are the customer, so intori is built to be useful, not to keep you scrolling."
     ]
   },
   {

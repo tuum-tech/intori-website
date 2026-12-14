@@ -96,7 +96,7 @@ const NEAR_YOU: Lane[] = [
     id: 'food',
     kicker: 'Food',
     title: 'Dinner that fits the plan.',
-    body: 'Headed to a game or a show? A few places nearby that suit your family, and a few good spots close to home.',
+    body: 'Headed to a game or a show? A few places nearby that suit who is coming, and a few good spots close to home.',
     image: '/brand/lanes/food-table-for-four.jpg',
     alt: 'A mother and two children passing a big bowl of pasta around a pink table',
     tint: styles.artFood,
@@ -157,20 +157,20 @@ const HOLIDAY_OG_IMAGE = '/og/og-holiday-v10.jpg'
 
 const STEPS = [
   {
-    title: 'Turn on what you enjoy.',
-    body: 'Sign in with Apple or your email, then pick from six interests. Follow a team or a show, choose the outings you like, and add the rest anytime.',
+    title: 'Tell intori who is coming.',
+    body: 'Sign in with Apple or your email. Choose just you, the two of you, or your family, with kids’ ages if you like. Then save a few outings from this week to start.',
     image: '/brand/app-b26/04-interests.jpg',
     alt: 'intori Interests for a family with kids under 5 and 5 to 8, with all six turned on: Food, Sports, Shows, Music, Outings and Outdoors',
   },
   {
     title: 'A few good picks, with the reason.',
-    body: 'Up to five picks a day on Home. Each one says when, where, and why it fits, like a free tree lighting under a mile away.',
+    body: 'A short list on Home, close to you. Each pick says when, where, and why it fits, and there is a new one on top when you come back.',
     image: '/brand/app-b28/02-detail.jpg',
     alt: 'intori details for the Raleigh Tree Lighting and Holiday Market: Friday, November 20, 5:30 PM to 8 PM at Moore Square, under a mile away, free, all ages, no sign-up, with Add to calendar, Directions and the event page',
   },
   {
-    title: 'Keep the dates you choose.',
-    body: 'Games, shows and dated outings go straight on your iPhone’s calendar. For a flexible day, Hold the day keeps it in intori until you choose a time. Want a reminder? intori sends one the night before.',
+    title: 'Save the ones you will go to.',
+    body: 'Save a plan and intori can remind you before it. Put it on your calendar now, or anytime from Week.',
     image: '/brand/app-b28/05-receipt.jpg',
     alt: 'intori confirming the Raleigh Tree Lighting and Holiday Market, Friday, November 20 at 5:30 PM, was sent to Apple Calendar, with a reminder turned on for November 19 at 8 PM',
   },
@@ -179,7 +179,7 @@ const STEPS = [
 const WHY_CARDS = [
   {
     title: 'A few picks, then done.',
-    body: 'Up to five a day, each with a reason. When you have seen them, intori says so.',
+    body: 'A short list, each with a reason. No feed to scroll.',
   },
   {
     title: 'Alerts you will want.',
@@ -187,17 +187,17 @@ const WHY_CARDS = [
   },
   {
     title: 'Better every week.',
-    body: 'Now and then, one quick question after you add something. Tap an answer and picks fit better.',
+    body: 'Every Save and every “Not for me” teaches intori what fits, so the next picks are closer.',
   },
   {
     title: 'No ads. Nothing sold.',
-    body: 'You pay for intori, so your family is the customer, not the product.',
+    body: 'You pay for intori, so you are the customer, not the product.',
   },
 ]
 
 const INCLUDES = [
-  'Up to five fresh picks a day, across all six interests',
-  'The picks you add go on your calendar, with a reminder when you want one',
+  'Fresh picks near you, each with the reason it fits',
+  'Save the plans you choose, put them on your calendar, and get a reminder when you want one',
   'Alerts when a team, show, or artist you follow gets a new date',
   'No ads, ever',
 ]

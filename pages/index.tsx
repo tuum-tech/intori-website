@@ -9,6 +9,7 @@ import { applicationJsonLd, organizationJsonLd } from '@/lib/structuredData'
 import { APP_STORE_BADGE, APP_STORE_BADGE_ALT, APP_URL, IOS_CHANNEL, PRODUCT_DEFINITION, appStoreUrl } from '@/lib/appLinks'
 import { appStoreQr, type AppStoreQr } from '@/lib/appStoreQr'
 import { siteSeason, type SiteSeason } from '@/lib/season'
+import { currentScreen, type Screen, type ScreenSlot } from '@/lib/screens'
 import { RALEIGH_GUIDE_PATH } from '@/lib/raleighGuides'
 
 import styles from './index.module.css'
@@ -43,13 +44,71 @@ export const getServerSideProps = (async (context) => {
     }
   }
 
-  return { props: { qr: await appStoreQr(), trialEnds: trialSampleLabel(), season: siteSeason() } }
-}) satisfies GetServerSideProps<{ qr: AppStoreQr | null; trialEnds: string; season: SiteSeason }>
+  return {
+    props: {
+      qr: await appStoreQr(),
+      trialEnds: trialSampleLabel(),
+      season: siteSeason(),
+      screens: {
+        hero: currentScreen(DATED_SCREENS.hero),
+        keep: currentScreen(DATED_SCREENS.keep),
+        calendar: currentScreen(DATED_SCREENS.calendar),
+      },
+    },
+  }
+}) satisfies GetServerSideProps<{
+  qr: AppStoreQr | null
+  trialEnds: string
+  season: SiteSeason
+  screens: Record<keyof typeof DATED_SCREENS, Screen>
+}>
 
 // App screens: the App Store shoot of the redesigned app (Build 28, production,
 // Mon Dec 14 2026, Raleigh, 9:41), in public/brand/app-2026-12-14. Who and the
-// playground sheet print no date. Home (Dec 14), Week (Dec 14 to 20) and the
-// receipt (Sun Dec 20) must be re-shot before Mon Dec 21.
+// playground sheet print no date. The screens that print a date are in
+// DATED_SCREENS below, each with the moment it goes out of date and an undated
+// frame from the same shoot that takes its place from then (lib/screens.ts).
+// Home (Mon Dec 14), Week (Dec 14 to 20) and the receipt (Sun Dec 20) give way
+// at midnight New York time on Mon Dec 21, until the next shoot.
+const DEC_21 = new Date('2026-12-21T05:00:00Z')
+const DATED_SCREENS = {
+  // The hero phone, in front of the family's week.
+  hero: {
+    dated: {
+      src: '/brand/app-2026-12-14/01-home.jpg',
+      alt: 'intori Today for Monday, December 14 in Raleigh: the John Chavis Memorial Park playground held for today, with Choose a time, and the NC Chinese Lantern Festival at 6 PM, added to the calendar',
+      until: DEC_21,
+    },
+    undated: {
+      src: '/brand/app-2026-12-14/06-outdoors.jpg',
+      alt: 'intori Outdoors in Raleigh: John Chavis Memorial Park today, good hours 3 PM to 6 PM, with Hold, and more ideas for any time today: Hunt Rain Garden, free, and Barkyard: Smalls',
+    },
+  },
+  // Step 3, Keep the ones you will go to.
+  keep: {
+    dated: {
+      src: '/brand/app-2026-12-14/05-receipt.jpg',
+      alt: 'intori confirming Raleigh Little Theatre’s Cinderella, Sunday, December 20 at 11:30 AM, is on Apple Calendar, with Bring someone along and Remind me',
+      until: DEC_21,
+    },
+    undated: {
+      src: '/brand/app-2026-12-14/07-held.jpg',
+      alt: 'intori details for the John Chavis Memorial Park playground: today, good hours 3 PM to 6 PM, 65 to 66°F, a 24% chance of rain and wind up to 12 mph, held, with Choose a time',
+    },
+  },
+  // The calendar section, Make plans on the calendar you already use.
+  calendar: {
+    dated: {
+      src: '/brand/app-2026-12-14/03-week.jpg',
+      alt: 'intori Week for December 14 to 20: the NC Chinese Lantern Festival on Monday, North Carolina at NC State on Tuesday, Mark Curry at Raleigh Improv on Thursday and Raleigh Little Theatre’s Cinderella on Sunday on the calendar, with more games to add',
+      until: DEC_21,
+    },
+    undated: {
+      src: '/brand/app-2026-12-14/08-market.jpg',
+      alt: 'intori details for Midtown Makers Market: tomorrow, 5 PM to 7:30 PM, a craft market for all ages, with Add to calendar',
+    },
+  },
+} satisfies Record<string, ScreenSlot>
 const SCREEN = { width: 1080, height: 2346 }
 
 // Six live lanes in two groups. "Near you" lanes are found from the saved area
@@ -167,7 +226,10 @@ const SEASON_OG: Record<Exclude<SiteSeason, null>, { image: string; alt: string 
 }
 const DEFAULT_OG_ALT = 'intori card reading Something to look forward to, with tiles for Outings, Outdoors, Sports, Shows, Music and Food'
 
-const STEPS = [
+// A step shows a fixed screen, or one of DATED_SCREENS chosen for today.
+type Step = { title: string; body: string } & ({ image: string; alt: string } | { screen: keyof typeof DATED_SCREENS })
+
+const STEPS: Step[] = [
   {
     title: 'Tell intori who is coming.',
     body: 'Choose just you, the two of you, or your family. Star what you look forward to, from games to outings, and the teams you follow.',
@@ -183,8 +245,7 @@ const STEPS = [
   {
     title: 'Keep the ones you will go to.',
     body: 'Add a plan to your calendar, or save it and add it anytime from Week. intori can remind you before it.',
-    image: '/brand/app-2026-12-14/05-receipt.jpg',
-    alt: 'intori confirming Raleigh Little Theatre’s Cinderella, Sunday, December 20 at 11:30 AM, is on Apple Calendar, with Bring someone along and Remind me',
+    screen: 'keep',
   },
 ]
 
@@ -328,7 +389,7 @@ function LaneCard({ lane }: { lane: Lane }) {
   )
 }
 
-export default function HomePage({ qr, trialEnds, season }: InferGetServerSidePropsType<typeof getServerSideProps>) {
+export default function HomePage({ qr, trialEnds, season, screens }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const holiday = season === 'holiday'
   const og = season ? SEASON_OG[season] : null
   const nearYou = nearYouLanes(holiday)
@@ -371,8 +432,8 @@ export default function HomePage({ qr, trialEnds, season }: InferGetServerSidePr
               <div className={styles.showcase}>
                 <FamilyScreenWeek compact rail season={season} className={styles.showcaseScreen} />
                 <Phone
-                  src="/brand/app-2026-12-14/01-home.jpg"
-                  alt="intori Today for Monday, December 14 in Raleigh: the John Chavis Memorial Park playground held for today, with Choose a time, and the NC Chinese Lantern Festival at 6 PM, added to the calendar"
+                  src={screens.hero.src}
+                  alt={screens.hero.alt}
                   priority
                   className={styles.showcasePhone}
                 />
@@ -441,7 +502,7 @@ export default function HomePage({ qr, trialEnds, season }: InferGetServerSidePr
               <ol className={styles.steps}>
                 {STEPS.map((step, i) => (
                   <li key={step.title} className={styles.step}>
-                    <Phone src={step.image} alt={step.alt} className={styles.phoneSmall} />
+                    <Phone {...('screen' in step ? screens[step.screen] : { src: step.image, alt: step.alt })} className={styles.phoneSmall} />
                     <p className={styles.stepNum} aria-hidden="true">{i + 1}</p>
                     <h3 className={styles.stepTitle}>{step.title}</h3>
                     <p className={styles.stepBody}>{step.body}</p>
@@ -517,11 +578,7 @@ export default function HomePage({ qr, trialEnds, season }: InferGetServerSidePr
                 </p>
               </div>
               <div className={styles.calVisual}>
-                <Phone
-                  src="/brand/app-2026-12-14/03-week.jpg"
-                  alt="intori Week for December 14 to 20: the NC Chinese Lantern Festival on Monday, North Carolina at NC State on Tuesday, Mark Curry at Raleigh Improv on Thursday and Raleigh Little Theatre’s Cinderella on Sunday on the calendar, with more games to add"
-                  className={styles.phoneSmall}
-                />
+                <Phone src={screens.calendar.src} alt={screens.calendar.alt} className={styles.phoneSmall} />
               </div>
             </div>
           </section>

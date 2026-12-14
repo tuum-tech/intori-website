@@ -1461,6 +1461,27 @@
   text-align: center;
 }
 
+/* New-calendar season only (lib/season.ts): one quiet line above the primary
+   line, linking to the calendar section. The primary line never changes. */
+.heroSeason {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.heroSeason:hover {
+  border-color: var(--ink-faint);
+}
+
 .heroPull {
   max-width: 880px;
   margin: 0;

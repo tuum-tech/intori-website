@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>intori OG card, new calendar v11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&display=swap" rel="stylesheet" />
+<!--
+  Source for public/og/og-new-calendar-v11.jpg, the homepage share card for the
+  new-calendar season (Jan 1 to 31 2027, lib/season.ts). 1800 x 945, matching
+  the ogImageWidth / ogImageHeight defaults in lib/seo.tsx.
+
+  The look of the App Store search image (Dec 14 2026 store refresh): Inter
+  Tight 800, ink first line, violet second line, and a January week from
+  Wednesday 6 to Sunday 10 with one of the store's people tiles under each day
+  (new-calendar-v11/d1 to d5, scaled-down copies of the store's tiles).
+
+  To regenerate:
+    1. serve public/ (npm run dev, or python3 -m http.server from public/)
+    2. open /og/templates/og-new-calendar-v11.html
+    3. capture the .card element at exactly 1800 x 945, no device pixel scaling
+    4. save as public/og/og-new-calendar-v11.jpg
+
+  OG filenames are versioned on purpose. Scrapers cache image bytes by URL, so
+  new art always ships at a NEW path and older files stay on disk so previously
+  scraped embeds do not 404. Do not overwrite older cards.
+-->
+<style>
+  :root {
+    --ink: #26213E;
+    --violet: #6B54B8;
+    --ground: #FAF3E6;
+    --sans: 'Inter Tight', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #E5E1D8; /* only visible outside the card in a browser window */
+  }
+
+  * { box-sizing: border-box; font-family: var(--sans); }
+
+  .card {
+    position: relative;
+    width: 1800px;
+    height: 945px;
+    overflow: hidden;
+    background: var(--ground);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 58px 60px 0;
+  }
+
+  .logo {
+    display: block;
+    height: 52px;
+    width: auto;
+  }
+
+  h1 {
+    margin: 34px 0 0;
+    font-weight: 800;
+    font-size: 94px;
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  h1 span {
+    display: block;
+    color: var(--violet);
+  }
+
+  .week {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    width: 100%;
+    margin-top: 34px;
+    flex: 1;
+  }
+
+  .day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .label {
+    font-weight: 800;
+    font-size: 44px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--violet);
+  }
+
+  .label b {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    margin-top: 16px;
+    border-radius: 26px 26px 0 0;
+    object-fit: cover;
+    object-position: center top;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="/intori-logo-full.svg" alt="intori" />
+    <h1>New calendar for 2027?<span>Fill it with things to do.</span></h1>
+    <div class="week">
+      <div class="day"><div class="label">WED <b>6</b></div><img class="photo" src="new-calendar-v11/d1.jpg" alt="" /></div>
+      <div class="day"><div class="label">THU <b>7</b></div><img class="photo" src="new-calendar-v11/d2.jpg" alt="" /></div>
+      <div class="day"><div class="label">FRI <b>8</b></div><img class="photo" src="new-calendar-v11/d3.jpg" alt="" /></div>
+      <div class="day"><div class="label">SAT <b>9</b></div><img class="photo" src="new-calendar-v11/d4.jpg" alt="" /></div>
+      <div class="day"><div class="label">SUN <b>10</b></div><img class="photo" src="new-calendar-v11/d5.jpg" alt="" /></div>
+    </div>
+  </div>
+</body>
+</html>

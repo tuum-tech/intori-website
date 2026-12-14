@@ -8,7 +8,7 @@ import { JsonLd, SeoHead } from '@/lib/seo'
 import { applicationJsonLd, organizationJsonLd } from '@/lib/structuredData'
 import { APP_STORE_BADGE, APP_STORE_BADGE_ALT, APP_URL, IOS_CHANNEL, PRODUCT_DEFINITION, appStoreUrl } from '@/lib/appLinks'
 import { appStoreQr, type AppStoreQr } from '@/lib/appStoreQr'
-import { isHolidaySeason } from '@/lib/season'
+import { siteSeason, type SiteSeason } from '@/lib/season'
 import { RALEIGH_GUIDE_PATH } from '@/lib/raleighGuides'
 
 import styles from './index.module.css'
@@ -43,14 +43,13 @@ export const getServerSideProps = (async (context) => {
     }
   }
 
-  return { props: { qr: await appStoreQr(), trialEnds: trialSampleLabel(), holiday: isHolidaySeason() } }
-}) satisfies GetServerSideProps<{ qr: AppStoreQr | null; trialEnds: string; holiday: boolean }>
+  return { props: { qr: await appStoreQr(), trialEnds: trialSampleLabel(), season: siteSeason() } }
+}) satisfies GetServerSideProps<{ qr: AppStoreQr | null; trialEnds: string; season: SiteSeason }>
 
-// App screens: Home, the pick, the receipt and Week are Build 28 iPhone captures
-// from Mon Nov 16 2026 (Raleigh, set to away), following one holiday pick from
-// Home to the calendar. Only the status bar is changed (9:41, full battery).
-// Interests is Build 26 (Nov 8); it did not change in Build 28. Screens that print
-// dates must be re-shot before those dates pass: they read current through Fri Nov 20.
+// App screens: the App Store shoot of the redesigned app (Build 28, production,
+// Mon Dec 14 2026, Raleigh, 9:41), in public/brand/app-2026-12-14. Who and the
+// playground sheet print no date. Home (Dec 14), Week (Dec 14 to 20) and the
+// receipt (Sun Dec 20) must be re-shot before Mon Dec 21.
 const SCREEN = { width: 1080, height: 2346 }
 
 // Six live lanes in two groups. "Near you" lanes are found from the saved area
@@ -151,9 +150,22 @@ function allLanes(nearYou: Lane[]): Lane[] {
   return [nearYou[0], nearYou[1], ...FOLLOWED, nearYou[2]]
 }
 
-// The holiday share card has the same layout as og-forward-v9, with the
-// Outings and Outdoors tiles in holiday pictures. New filename, per lib/seo.tsx.
-const HOLIDAY_OG_IMAGE = '/og/og-holiday-v10.jpg'
+// One share card per season (lib/season.ts); the rest of the year, the
+// default card from lib/seo.tsx (og-forward-v9). New art always ships at a new
+// filename, per lib/seo.tsx.
+const SEASON_OG: Record<Exclude<SiteSeason, null>, { image: string; alt: string }> = {
+  // Same layout as og-forward-v9, with holiday pictures on Outings and Outdoors.
+  holiday: {
+    image: '/og/og-holiday-v10.jpg',
+    alt: 'intori card reading Something to look forward to, with tiles for Outings, Outdoors, Sports, Shows, Music and Food',
+  },
+  // The App Store search image's look: a January week, Wednesday 6 to Sunday 10.
+  'new-calendar': {
+    image: '/og/og-new-calendar-v11.jpg',
+    alt: 'intori card reading New calendar for 2027? Fill it with things to do, over a week from Wednesday 6 to Sunday 10 with a plan pictured on each day',
+  },
+}
+const DEFAULT_OG_ALT = 'intori card reading Something to look forward to, with tiles for Outings, Outdoors, Sports, Shows, Music and Food'
 
 const STEPS = [
   {
@@ -316,7 +328,9 @@ function LaneCard({ lane }: { lane: Lane }) {
   )
 }
 
-export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSidePropsType<typeof getServerSideProps>) {
+export default function HomePage({ qr, trialEnds, season }: InferGetServerSidePropsType<typeof getServerSideProps>) {
+  const holiday = season === 'holiday'
+  const og = season ? SEASON_OG[season] : null
   const nearYou = nearYouLanes(holiday)
   const lanes = allLanes(nearYou)
   return (
@@ -325,8 +339,8 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
         title="intori | Find things to do and add them to your calendar"
         description={PRODUCT_DEFINITION}
         canonicalPath="/"
-        {...(holiday ? { ogImage: HOLIDAY_OG_IMAGE } : {})}
-        ogImageAlt="intori card reading Something to look forward to, with tiles for Outings, Outdoors, Sports, Shows, Music and Food"
+        {...(og ? { ogImage: og.image } : {})}
+        ogImageAlt={og ? og.alt : DEFAULT_OG_ALT}
       />
       <JsonLd id="organization" data={organizationJsonLd()} />
       <JsonLd id="application" data={applicationJsonLd()} />
@@ -338,6 +352,9 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
         <main>
           <header className={styles.heroSection}>
             <div className={`${styles.container} ${styles.heroCentered}`}>
+              {season === 'new-calendar' && (
+                <a href="#calendar" className={styles.heroSeason}>New calendar for 2027?</a>
+              )}
               <h1 className={styles.heroPull}>
                 <span className={styles.heroPullA}>Find things to do. </span>
                 <span className={styles.heroPullB}>Put the good ones on your calendar.</span>
@@ -352,7 +369,7 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
             </div>
             <div className={`${styles.container} ${styles.showcaseWrap}`}>
               <div className={styles.showcase}>
-                <FamilyScreenWeek compact rail holiday={holiday} className={styles.showcaseScreen} />
+                <FamilyScreenWeek compact rail season={season} className={styles.showcaseScreen} />
                 <Phone
                   src="/brand/app-2026-12-14/01-home.jpg"
                   alt="intori Today for Monday, December 14 in Raleigh: the John Chavis Memorial Park playground held for today, with Choose a time, and the NC Chinese Lantern Festival at 6 PM, added to the calendar"

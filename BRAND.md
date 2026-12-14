@@ -90,7 +90,14 @@ used for the picks page headings only, loaded in `components/Picks/index.tsx`.
 - `public/og/og-holiday-v10.jpg` — the homepage's share card for the holiday
   season only (through Dec 31 2026, `lib/season.ts`): v9 with the Outings and
   Outdoors tiles in the app's tree-lighting and tree-farm pictures. Every other
-  page keeps v9, and the homepage goes back to v9 on Jan 1 by itself.
+  page keeps v9, and on Jan 1 the homepage moves to v11 by itself.
+- `public/og/og-new-calendar-v11.jpg` — the homepage's share card for the
+  new-calendar season only (Jan 1 to 31 2027, `lib/season.ts`), in the look of
+  the App Store search image: Inter Tight 800, "New calendar for 2027?" in ink,
+  "Fill it with things to do." in violet #6B54B8, over a Wednesday 6 to Sunday
+  10 week with the store's people tiles. Template:
+  `public/og/templates/og-new-calendar-v11.html`. The homepage goes back to v9
+  on Feb 1 by itself.
   OG filenames are **versioned on purpose**: scrapers cache image bytes by URL,
   so new card art always ships at a new path and older files stay in place so
   previously-scraped embeds do not 404.

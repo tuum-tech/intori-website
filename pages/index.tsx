@@ -96,7 +96,7 @@ const NEAR_YOU: Lane[] = [
     id: 'food',
     kicker: 'Food',
     title: 'Dinner that fits the plan.',
-    body: 'Headed to a game or a show? A few places nearby that suit your family, and a few good spots close to home.',
+    body: 'Headed to a game or a show? A few places nearby that suit who is coming, and a few good spots close to home.',
     image: '/brand/lanes/food-table-for-four.jpg',
     alt: 'A mother and two children passing a big bowl of pasta around a pink table',
     tint: styles.artFood,
@@ -157,29 +157,29 @@ const HOLIDAY_OG_IMAGE = '/og/og-holiday-v10.jpg'
 
 const STEPS = [
   {
-    title: 'Turn on what you enjoy.',
-    body: 'Sign in with Apple or your email, then pick from six interests. Follow a team or a show, choose the outings you like, and add the rest anytime.',
-    image: '/brand/app-b26/04-interests.jpg',
-    alt: 'intori Interests for a family with kids under 5 and 5 to 8, with all six turned on: Food, Sports, Shows, Music, Outings and Outdoors',
+    title: 'Tell intori who is coming.',
+    body: 'Choose just you, the two of you, or your family. Star what you look forward to, from games to outings, and the teams you follow.',
+    image: '/brand/app-2026-12-14/04-who.jpg',
+    alt: 'intori setup asking Who am I planning for?, with Just me, Two of us chosen, and Family',
   },
   {
     title: 'A few good picks, with the reason.',
-    body: 'Up to five picks a day on Home. Each one says when, where, and why it fits, like a free tree lighting under a mile away.',
-    image: '/brand/app-b28/02-detail.jpg',
-    alt: 'intori details for the Raleigh Tree Lighting and Holiday Market: Friday, November 20, 5:30 PM to 8 PM at Moore Square, under a mile away, free, all ages, no sign-up, with Add to calendar, Directions and the event page',
+    body: 'Home shows your week near you, one pick on top and a few under it. Each says when, where, and why it fits.',
+    image: '/brand/app-2026-12-14/02-detail.jpg',
+    alt: 'intori details for the John Chavis Memorial Park playground: today, good hours 3 PM to 6 PM, 65 to 66°F, a 24% chance of rain and wind up to 12 mph, with Hold the day',
   },
   {
-    title: 'Keep the dates you choose.',
-    body: 'Games, shows and dated outings go straight on your iPhone’s calendar. For a flexible day, Hold the day keeps it in intori until you choose a time. Want a reminder? intori sends one the night before.',
-    image: '/brand/app-b28/05-receipt.jpg',
-    alt: 'intori confirming the Raleigh Tree Lighting and Holiday Market, Friday, November 20 at 5:30 PM, was sent to Apple Calendar, with a reminder turned on for November 19 at 8 PM',
+    title: 'Keep the ones you will go to.',
+    body: 'Add a plan to your calendar, or save it and add it anytime from Week. intori can remind you before it.',
+    image: '/brand/app-2026-12-14/05-receipt.jpg',
+    alt: 'intori confirming Raleigh Little Theatre’s Cinderella, Sunday, December 20 at 11:30 AM, is on Apple Calendar, with Bring someone along and Remind me',
   },
 ]
 
 const WHY_CARDS = [
   {
     title: 'A few picks, then done.',
-    body: 'Up to five a day, each with a reason. When you have seen them, intori says so.',
+    body: 'A short list, each with a reason. No feed to scroll.',
   },
   {
     title: 'Alerts you will want.',
@@ -187,17 +187,17 @@ const WHY_CARDS = [
   },
   {
     title: 'Better every week.',
-    body: 'Now and then, one quick question after you add something. Tap an answer and picks fit better.',
+    body: 'Every add, every save and every “Not for me” teaches intori what fits.',
   },
   {
     title: 'No ads. Nothing sold.',
-    body: 'You pay for intori, so your family is the customer, not the product.',
+    body: 'You pay for intori, so you are the customer, not the product.',
   },
 ]
 
 const INCLUDES = [
-  'Up to five fresh picks a day, across all six interests',
-  'The picks you add go on your calendar, with a reminder when you want one',
+  'Fresh picks near you, each with the reason it fits',
+  'Save the plans you choose, put them on your calendar, and get a reminder when you want one',
   'Alerts when a team, show, or artist you follow gets a new date',
   'No ads, ever',
 ]
@@ -354,8 +354,8 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
               <div className={styles.showcase}>
                 <FamilyScreenWeek compact rail holiday={holiday} className={styles.showcaseScreen} />
                 <Phone
-                  src="/brand/app-b28/01-home.jpg"
-                  alt="intori Today for Monday, November 16, away in Raleigh: the Leonids meteor shower tomorrow at 6:33 PM, 55°F and no rain in the forecast, then the Raleigh Tree Lighting and Holiday Market this Friday at 5:30 PM at Moore Square, under a mile away, free, all ages, no sign-up, with Add to calendar"
+                  src="/brand/app-2026-12-14/01-home.jpg"
+                  alt="intori Today for Monday, December 14 in Raleigh: the John Chavis Memorial Park playground held for today, with Choose a time, and the NC Chinese Lantern Festival at 6 PM, added to the calendar"
                   priority
                   className={styles.showcasePhone}
                 />
@@ -501,8 +501,8 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
               </div>
               <div className={styles.calVisual}>
                 <Phone
-                  src="/brand/app-b28/03-week.jpg"
-                  alt="intori Week for November 15 to 21: the Leonids meteor shower on Tuesday, a UNCW game on Wednesday, the Raleigh Tree Lighting and Holiday Market on Friday, and the Raleigh Christmas Parade on Saturday, each on your calendar"
+                  src="/brand/app-2026-12-14/03-week.jpg"
+                  alt="intori Week for December 14 to 20: the NC Chinese Lantern Festival on Monday, North Carolina at NC State on Tuesday, Mark Curry at Raleigh Improv on Thursday and Raleigh Little Theatre’s Cinderella on Sunday on the calendar, with more games to add"
                   className={styles.phoneSmall}
                 />
               </div>

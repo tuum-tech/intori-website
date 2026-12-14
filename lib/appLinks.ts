@@ -59,6 +59,8 @@ export type AppStoreSurface =
   | 'faq' // iPhone availability answer
   | 'faq-pricing'
   | 'picks' // the button on the things-to-do pages
+  | 'family-wilmington'
+  | 'family-atlanta'
   | 'picks-rdu-saturday'
   | 'picks-rdu-winter'
   | 'family-screen' // the Get intori step on /family-screen
@@ -125,6 +127,8 @@ export const ATLANTA_WINTER_CAMPAIGN = { web: 'guide_atl_winter', appStore: 'pic
 export const ORLANDO_WINTER_CAMPAIGN = { web: 'guide_orl_winter', appStore: 'picks-orl-winter' } as const
 export const TAMPA_WINTER_CAMPAIGN = { web: 'guide_tpa_winter', appStore: 'picks-tpa-winter' } as const
 export type GuideCampaign =
+  | { web: 'family_wilmington'; appStore: 'family-wilmington' }
+  | { web: 'family_atlanta'; appStore: 'family-atlanta' }
   | typeof FAQ_PRICING_CAMPAIGN
   | typeof RALEIGH_SATURDAY_CAMPAIGN
   | typeof RALEIGH_WINTER_CAMPAIGN

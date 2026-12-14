@@ -84,6 +84,45 @@
   background: var(--outings);
 }
 
+.picks .weekend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.picks .weekend span {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.picks .weekend a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--outings-tint);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.picks .weekend a:hover,
+.picks .weekend a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.picks .weekend ~ .day .dayHead {
+  scroll-margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .picks .weekend span { width: 100%; }
+}
+
 /* ─── A day of listings ─── */
 
 .picks .day {

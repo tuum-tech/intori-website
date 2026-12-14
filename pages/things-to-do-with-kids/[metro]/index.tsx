@@ -15,6 +15,7 @@ import {
 } from '@/lib/publicPicks'
 import { type MetroPageProps, buildMetroPageProps, calendarDay, emptyMetroPageProps } from '@/lib/publicPicksView'
 import { JsonLd, SeoHead } from '@/lib/seo'
+import { outingDiscovery } from '@/lib/outingDiscovery'
 import { RALEIGH_SATURDAY_CAMPAIGN } from '@/lib/appLinks'
 import { RALEIGH_MUSEUM, RALEIGH_WINTER_PATH } from '@/lib/raleighGuides'
 import { WINTER_GUIDES, isWinterGuideSlug, winterGuidePath } from '@/lib/winterGuides'
@@ -54,6 +55,8 @@ const CTA_BODY = 'intori learns what your family enjoys and puts the good ones o
 
 export default function MetroPicksPage(props: InferGetStaticPropsType<typeof getStaticProps>) {
   const { metro, heading, description, lede, checkedLabel, indexable, itemCount, days, listingUrls, otherMetros, saturday } = props
+  const discovery = outingDiscovery(props)
+  const invitation = discovery?.invitation ?? { title: CTA_TITLE, body: CTA_BODY }
   const campaign = saturday ? RALEIGH_SATURDAY_CAMPAIGN : undefined
   return (
     <>
@@ -85,6 +88,14 @@ export default function MetroPicksPage(props: InferGetStaticPropsType<typeof get
             <h1 className={styles.h1}>{heading}</h1>
             <p className={styles.lede}>{lede}</p>
             {checkedLabel ? <p className={styles.checked}>{checkedLabel}</p> : null}
+            {discovery && discovery.weekend.length > 0 && (
+              <nav className={styles.weekend} aria-label="Weekend activities">
+                <span>Weekend activities in {metro.name}</span>
+                {discovery.weekend.map(day => (
+                  <a key={day.localDate} href={`#day-${day.localDate}`}>{day.weekday}, {day.date}</a>
+                ))}
+              </nav>
+            )}
             {isWinterGuideSlug(metro.slug) && (
               <p className={styles.crumbs}><Link href={winterGuidePath(metro.slug)}>{WINTER_GUIDES[metro.slug].title}</Link></p>
             )}
@@ -137,14 +148,14 @@ export default function MetroPicksPage(props: InferGetStaticPropsType<typeof get
                     </ul>
                   </section>
                   {!saturday && index === 0 && days.length > 1 ? (
-                    <PicksCta title={CTA_TITLE} body={CTA_BODY} className={styles.phoneOnly} />
+                    <PicksCta {...invitation} className={styles.phoneOnly} />
                   ) : null}
                 </Fragment>
               ))
             )}
           </div>
           <aside className={styles.aside}>
-            {!saturday && <PicksCta title={CTA_TITLE} body={CTA_BODY} />}
+            {!saturday && <PicksCta {...invitation} />}
             <PicksFootNote otherMetros={otherMetros} />
           </aside>
         </div>

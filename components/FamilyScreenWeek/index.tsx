@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react"
 
+import type { SiteSeason } from "@/lib/season"
+
 import styles from "./FamilyScreenWeek.module.css"
 
 // A family's week on a generic wall screen. The family's own items are muted;
@@ -59,21 +61,27 @@ const WEEK: Day[] = [
   ] },
 ]
 
-// Holiday season (the homepage passes it through Dec 31): Friday's outing is a
-// tree lighting instead of a movie in the park.
-const HOLIDAY_FRIDAY: Item = { time: "6 PM", title: "Tree lighting", lane: "outings" }
+// The homepage passes the site season (lib/season.ts). Friday's outing follows
+// it: a tree lighting through Dec 31, ice skating in January, and a movie in
+// the park the rest of the year.
+const SEASON_FRIDAY: Record<Exclude<SiteSeason, null>, { item: Item; phrase: string }> = {
+  holiday: { item: { time: "6 PM", title: "Tree lighting", lane: "outings" }, phrase: "a tree lighting" },
+  "new-calendar": { item: { time: "6 PM", title: "Ice skating", lane: "outings" }, phrase: "ice skating" },
+}
 
-function weekFor(holiday: boolean): Day[] {
-  if (!holiday) return WEEK
+function weekFor(season: SiteSeason): Day[] {
+  if (!season) return WEEK
+  const friday = SEASON_FRIDAY[season].item
   return WEEK.map((day) =>
     day.name === "Fri"
-      ? { ...day, items: day.items.map((item) => (item.lane === "outings" ? HOLIDAY_FRIDAY : item)) }
+      ? { ...day, items: day.items.map((item) => (item.lane === "outings" ? friday : item)) }
       : day,
   )
 }
 
-function labelFor(holiday: boolean) {
-  return `Illustration of a family's week on a wall screen. Carpool, a math test, the doctor, cleaning, a PTA meeting and grocery pickup fill the school days. intori's picks sit in the gaps: a season premiere Monday night, a new taco spot Tuesday, ${holiday ? "a tree lighting" : "a movie in the park"} Friday, a college football game and a concert on Saturday, and a trail walk on Sunday.`
+function labelFor(season: SiteSeason) {
+  const friday = season ? SEASON_FRIDAY[season].phrase : "a movie in the park"
+  return `Illustration of a family's week on a wall screen. Carpool, a math test, the doctor, cleaning, a PTA meeting and grocery pickup fill the school days. intori's picks sit in the gaps: a season premiere Monday night, a new taco spot Tuesday, ${friday} Friday, a college football game and a concert on Saturday, and a trail walk on Sunday.`
 }
 
 const WEEKEND = new Set(["Fri", "Sat", "Sun"])
@@ -86,12 +94,12 @@ function railToday(now = new Date()) {
   return { day: part({ weekday: "long" }), date: part({ day: "numeric" }), month: part({ month: "long" }) }
 }
 
-export default function FamilyScreenWeek({ className = "", compact = false, rail = false, holiday = false }: { className?: string; compact?: boolean; rail?: boolean; holiday?: boolean }) {
-  const week = weekFor(holiday)
+export default function FamilyScreenWeek({ className = "", compact = false, rail = false, season = null }: { className?: string; compact?: boolean; rail?: boolean; season?: SiteSeason }) {
+  const week = weekFor(season)
   const today = railToday()
   return (
     <figure className={`${styles.figure} ${className}`}>
-      <div className={styles.screen} role="img" aria-label={labelFor(holiday)}>
+      <div className={styles.screen} role="img" aria-label={labelFor(season)}>
         <div className={`${styles.inner} ${rail ? styles.withRail : ""}`}>
           {rail ? (
             <div className={styles.rail} aria-hidden="true">

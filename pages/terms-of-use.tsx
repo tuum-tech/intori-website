@@ -15,7 +15,7 @@ const Terms: NextPage = () => {
 
       <LegalLayout>
         <h1>intori Terms of Use</h1>
-        <p><strong>Last Updated: November 6, 2026</strong></p>
+        <p><strong>Last Updated: December 14, 2026</strong></p>
 
       <p>
         These terms cover the intori website and the intori mobile app. There is one set of terms for both.
@@ -23,7 +23,7 @@ const Terms: NextPage = () => {
 
       <h2>What changed in this update</h2>
       <p>
-        This update explains how intori checks age where the law requires it and says that people under 18 need a parent or legal guardian&apos;s permission to buy a subscription. It also extends the app-managed full-access trial to 21 days, changes the annual plan to $59.99, explains when early web subscribers are first charged, and clarifies what remains available after full access ends. No payment method is required to start the trial, and it does not become a paid subscription on its own. The AI processors and data providers we use are named in our <Link href="/privacy-policy">Privacy Policy</Link>. The October 13, 2026 update adds Outings and Outdoors to the description of the Services. The October 23, 2026 update changes our contact address to hello@intori.com, says when we refund web purchases, and calls Outings, Outdoors, Sports, Shows, Music and Food interests, as the app does. The October 29, 2026 update removes Spoonacular, Perplexity, recipe databases and web search from the sources and services intori uses, and describes Food as places to eat. The November 6, 2026 update says you can send a private link to your plans.
+        This update explains how intori checks age where the law requires it and says that people under 18 need a parent or legal guardian&apos;s permission to buy a subscription. It also extends the app-managed full-access trial to 21 days, changes the annual plan to $59.99, explains when early web subscribers are first charged, and clarifies what remains available after full access ends. No payment method is required to start the trial, and it does not become a paid subscription on its own. The AI processors and data providers we use are named in our <Link href="/privacy-policy">Privacy Policy</Link>. The October 13, 2026 update adds Outings and Outdoors to the description of the Services. The October 23, 2026 update changes our contact address to hello@intori.com, says when we refund web purchases, and calls Outings, Outdoors, Sports, Shows, Music and Food interests, as the app does. The October 29, 2026 update removes Spoonacular, Perplexity, recipe databases and web search from the sources and services intori uses, and describes Food as places to eat. The November 6, 2026 update says you can send a private link to your plans. The December 14, 2026 update says that items you saved stay available after full access ends, and that reminders you set for them continue.
       </p>
 
       <p>
@@ -179,10 +179,10 @@ const Terms: NextPage = () => {
         <strong>What cancellation does.</strong> Cancelling stops the next renewal. It does not end the period you already paid for. You keep paid access until the end of that period, and you are not charged again after that.
       </p>
       <p>
-        <strong>What happens when full access ends.</strong> When your trial or paid period ends, new personalized picks, calendar additions, Holds, date updates and reminders stop until you subscribe again. Already saved items and calendar dates remain visible, including followed-season dates with their last published details. We do not delete your account, your declared preferences, your declared constraints, or your saved results just because full access ended.
+        <strong>What happens when full access ends.</strong> When your trial or paid period ends, new personalized picks, new saves and Holds, calendar additions, date updates, weekend ideas and automatic ticket alerts stop until you subscribe again. Items you already saved stay available, and reminders you set for them continue, such as a reminder before a day you saved, before a date already on your calendar, or before a ticket sale you asked to be reminded about. Calendar dates you already added remain, including followed-season dates with their last published details. We do not delete your account, your declared preferences, your declared constraints, or your saved results just because full access ended.
       </p>
       <p>
-        <strong>What remains available without full access.</strong> You can still sign in, review results already saved to your account, view and manage your profile and account settings, and use available export and deletion controls. These account and privacy controls do not create a new personalized result. New or refreshed personalized results require active trial, Beta, lifetime, or paid access.
+        <strong>What remains available without full access.</strong> You can still sign in, review and remove results already saved to your account, receive the reminders described above, view and manage your profile and account settings, and use available export and deletion controls. These account and privacy controls do not create a new personalized result. New or refreshed personalized results require active trial, Beta, lifetime, or paid access.
       </p>
       <p>
         <strong>App Store purchases.</strong> If you subscribe in the intori iOS app, Apple bills you, and the purchase is governed by Apple&apos;s terms, including the Apple Media Services Terms and Conditions. You manage and cancel that subscription in your Apple account subscription settings. We cannot cancel or refund an App Store subscription for you. Send refund requests for App Store purchases to Apple.

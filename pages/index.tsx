@@ -159,20 +159,20 @@ const STEPS = [
   {
     title: 'Tell intori who is coming.',
     body: 'Choose just you, the two of you, or your family. Star what you look forward to, from games to outings, and the teams you follow.',
-    image: '/brand/app-b26/04-interests.jpg',
-    alt: 'intori Interests for a family with kids under 5 and 5 to 8, with all six turned on: Food, Sports, Shows, Music, Outings and Outdoors',
+    image: '/brand/app-2026-12-14/04-who.jpg',
+    alt: 'intori setup asking Who am I planning for?, with Just me, Two of us chosen, and Family',
   },
   {
     title: 'A few good picks, with the reason.',
     body: 'Home shows your week near you, one pick on top and a few under it. Each says when, where, and why it fits.',
-    image: '/brand/app-b28/02-detail.jpg',
-    alt: 'intori details for the Raleigh Tree Lighting and Holiday Market: Friday, November 20, 5:30 PM to 8 PM at Moore Square, under a mile away, free, all ages, no sign-up, with Add to calendar, Directions and the event page',
+    image: '/brand/app-2026-12-14/02-detail.jpg',
+    alt: 'intori details for the John Chavis Memorial Park playground: today, good hours 3 PM to 6 PM, 65 to 66°F, a 24% chance of rain and wind up to 12 mph, with Hold the day',
   },
   {
     title: 'Keep the ones you will go to.',
     body: 'Add a plan to your calendar, or save it and add it anytime from Week. intori can remind you before it.',
-    image: '/brand/app-b28/05-receipt.jpg',
-    alt: 'intori confirming the Raleigh Tree Lighting and Holiday Market, Friday, November 20 at 5:30 PM, was sent to Apple Calendar, with a reminder turned on for November 19 at 8 PM',
+    image: '/brand/app-2026-12-14/05-receipt.jpg',
+    alt: 'intori confirming Raleigh Little Theatre’s Cinderella, Sunday, December 20 at 11:30 AM, is on Apple Calendar, with Bring someone along and Remind me',
   },
 ]
 
@@ -354,8 +354,8 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
               <div className={styles.showcase}>
                 <FamilyScreenWeek compact rail holiday={holiday} className={styles.showcaseScreen} />
                 <Phone
-                  src="/brand/app-b28/01-home.jpg"
-                  alt="intori Today for Monday, November 16, away in Raleigh: the Leonids meteor shower tomorrow at 6:33 PM, 55°F and no rain in the forecast, then the Raleigh Tree Lighting and Holiday Market this Friday at 5:30 PM at Moore Square, under a mile away, free, all ages, no sign-up, with Add to calendar"
+                  src="/brand/app-2026-12-14/01-home.jpg"
+                  alt="intori Today for Monday, December 14 in Raleigh: the John Chavis Memorial Park playground held for today, with Choose a time, and the NC Chinese Lantern Festival at 6 PM, added to the calendar"
                   priority
                   className={styles.showcasePhone}
                 />
@@ -501,8 +501,8 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
               </div>
               <div className={styles.calVisual}>
                 <Phone
-                  src="/brand/app-b28/03-week.jpg"
-                  alt="intori Week for November 15 to 21: the Leonids meteor shower on Tuesday, a UNCW game on Wednesday, the Raleigh Tree Lighting and Holiday Market on Friday, and the Raleigh Christmas Parade on Saturday, each on your calendar"
+                  src="/brand/app-2026-12-14/03-week.jpg"
+                  alt="intori Week for December 14 to 20: the NC Chinese Lantern Festival on Monday, North Carolina at NC State on Tuesday, Mark Curry at Raleigh Improv on Thursday and Raleigh Little Theatre’s Cinderella on Sunday on the calendar, with more games to add"
                   className={styles.phoneSmall}
                 />
               </div>

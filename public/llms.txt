@@ -1,0 +1,25 @@
+# intori
+
+> intori is an iPhone and web app that finds things to do near you and adds the plans you choose to the calendar you already use.
+
+intori is for one person, two people, or a family with kids. It looks for local outings, time outdoors, sports, TV shows, live music, and places to eat. Each pick says when, where, and why it fits. You save the plans you want, get a reminder when you ask for one, and put them on Apple Calendar, Google Calendar, or a family screen such as a Skylight or another wall calendar that can subscribe to a calendar by link. Follow a team, a show, or an artist once, and its dates arrive all season.
+
+- Price: free for 21 days, starting when setup is finished, with no card up front. Then $8.99 a month or $59.99 a year. No ads.
+- Platforms: iPhone (App Store), and any browser at https://app.intori.co, including Android.
+- Calendar access on iPhone is add-only. intori does not read the rest of your calendar.
+
+## Get intori
+
+- [intori on the App Store](https://apps.apple.com/us/app/intori/id6801558369)
+- [intori on the web](https://app.intori.co)
+
+## Learn more
+
+- [Home](https://intori.com/): what intori does and what it costs
+- [FAQ](https://intori.com/faq): how it works, notifications, calendars, pricing, and what happens after the trial
+- [Put intori on your family screen](https://intori.com/family-screen): steps for Skylight, other wall calendars, Google Calendar, and Apple Calendar
+- [Things to do with kids](https://intori.com/things-to-do-with-kids): current family picks by city, updated daily
+- [Sources](https://intori.com/sources): who intori reads for events
+- [Support](https://intori.com/support)
+- [Privacy Policy](https://intori.com/privacy-policy)
+- [Terms of Use](https://intori.com/terms-of-use)

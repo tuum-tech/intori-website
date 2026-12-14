@@ -61,6 +61,8 @@ export type AppStoreSurface =
   | 'picks' // the button on the things-to-do pages
   | 'picks-rdu-saturday'
   | 'picks-rdu-winter'
+  | 'family-screen' // the Get intori step on /family-screen
+  | 'family-screen-qr'
 
 export function appStoreUrl(ct: AppStoreSurface = 'website'): string {
   if (!HAS_APP_ANALYTICS_TOKEN) return APP_STORE_LISTING_URL
@@ -115,7 +117,12 @@ export const FARCASTER_FRAME_URL =
 export const RALEIGH_SATURDAY_CAMPAIGN = { web: 'guide_rdu_sat', appStore: 'picks-rdu-saturday' } as const
 export const RALEIGH_WINTER_CAMPAIGN = { web: 'guide_rdu_winter', appStore: 'picks-rdu-winter' } as const
 export const FAQ_PRICING_CAMPAIGN = { web: 'faq_pricing', appStore: 'faq-pricing' } as const
-export type GuideCampaign = typeof FAQ_PRICING_CAMPAIGN | typeof RALEIGH_SATURDAY_CAMPAIGN | typeof RALEIGH_WINTER_CAMPAIGN
+export const FAMILY_SCREEN_CAMPAIGN = { web: 'family_screen', appStore: 'family-screen' } as const
+export type GuideCampaign =
+  | typeof FAQ_PRICING_CAMPAIGN
+  | typeof RALEIGH_SATURDAY_CAMPAIGN
+  | typeof RALEIGH_WINTER_CAMPAIGN
+  | typeof FAMILY_SCREEN_CAMPAIGN
 
 export function guideWebUrl(campaign: GuideCampaign) {
   const url = new URL(APP_URL)

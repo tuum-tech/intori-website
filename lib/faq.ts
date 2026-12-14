@@ -98,6 +98,14 @@ export const FAQ: FaqItem[] = [
     link: { href: '/family-screen', label: 'See setup steps for your calendar' }
   },
   {
+    question: "I just got a family screen or a new wall calendar. What should go on it?",
+    answer: [
+      "The school run and practice are already there. intori adds something to look forward to: the games of the teams you follow, a show's new season, a concert near you, and the weekend outings you choose.",
+      "Add your private intori link to the screen once. After that, each plan you add shows up on its own, with its time, its place and a link to the organizer."
+    ],
+    link: { href: '/family-screen', label: 'Add intori to your screen' }
+  },
+  {
     question: "Will I get a lot of notifications?",
     answer: [
       "No. intori only sends notifications about things you care about: a reminder before something you added, when you ask for one; a note the evening before a day you held; a change to something on your calendar, like a game moving to a new time; and a new date from a team, show, or artist you follow.",

@@ -1,8 +1,12 @@
-import type { NextPage } from "next"
+import type { GetStaticProps, InferGetStaticPropsType } from "next"
+import Image from "next/image"
 import Link from "next/link"
 
 import FamilyScreenWeek from "@/components/FamilyScreenWeek"
 import { MarketingFooter, MarketingHeader } from "@/components/MarketingChrome"
+import { APP_STORE_BADGE, APP_STORE_BADGE_ALT, FAMILY_SCREEN_CAMPAIGN, IOS_CHANNEL, appStoreUrl, guideWebUrl } from "@/lib/appLinks"
+import { appStoreQr, type AppStoreQr } from "@/lib/appStoreQr"
+import { isGiftSeason } from "@/lib/season"
 import { SeoHead } from "@/lib/seo"
 import styles from "./index.module.css"
 import guideStyles from "./family-screen.module.css"
@@ -69,12 +73,50 @@ const SHOWS_UP = [
   "intori never reads the rest of your calendar.",
 ]
 
-const FamilyScreenPage: NextPage = () => {
+// ISR, so the gift-season greeting turns off on its own (lib/season.ts).
+export const getStaticProps: GetStaticProps<{ qr: AppStoreQr | null; gift: boolean }> = async () => ({
+  props: { qr: await appStoreQr("family-screen-qr"), gift: isGiftSeason() },
+  revalidate: 3600,
+})
+
+// Someone who just unwrapped a screen may not have intori yet, so the first
+// step gets it: the App Store badge, a QR code on desktop, and the web app
+// for Android phones, which many wall-calendar families use.
+function GetIntori({ qr }: { qr: AppStoreQr | null }) {
+  const web = guideWebUrl(FAMILY_SCREEN_CAMPAIGN)
+  if (IOS_CHANNEL !== "appstore") {
+    return <a href={web} className={styles.btnText}>Start intori on the web</a>
+  }
+  return (
+    <div className={guideStyles.get}>
+      <div className={styles.ctaRow}>
+        <a href={appStoreUrl(FAMILY_SCREEN_CAMPAIGN.appStore)} className={styles.badgeLink} target="_blank" rel="noopener noreferrer">
+          <Image src={APP_STORE_BADGE} alt={APP_STORE_BADGE_ALT} width={120} height={40} />
+        </a>
+        {qr && (
+          <div className={styles.qr}>
+            <span
+              className={styles.qrCode}
+              style={{ "--qr-scale": qr.scale } as React.CSSProperties}
+              role="img"
+              aria-label="QR code that opens intori on your iPhone"
+              dangerouslySetInnerHTML={{ __html: qr.svg }}
+            />
+            <span className={styles.qrLabel}>Scan with your iPhone camera</span>
+          </div>
+        )}
+      </div>
+      <a href={web} className={styles.btnText}>On Android or a computer? Use intori on the web</a>
+    </div>
+  )
+}
+
+export default function FamilyScreenPage({ qr, gift }: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <>
       <SeoHead
-        title="Put intori on your family screen - intori"
-        description="Add your intori link to your family screen or wall calendar, and the games, shows, concerts and outings you choose show up beside carpool, practice and the rest of your week."
+        title="Add plans to your Skylight or family screen - intori"
+        description="New Skylight or wall calendar? Add your intori link once, and the games, shows, concerts and outings you choose show up beside the rest of your week. Steps for Skylight, Google Calendar and Apple Calendar."
         canonicalPath="/family-screen"
         ogImageAlt="intori picks on a family's week"
       />
@@ -87,7 +129,7 @@ const FamilyScreenPage: NextPage = () => {
             <div className={styles.container}>
               <div className={guideStyles.hero}>
                 <div>
-                  <p className={styles.heroEyebrow}>Family screen</p>
+                  <p className={styles.heroEyebrow}>{gift ? "New family screen?" : "Family screen"}</p>
                   <h1 className={styles.faqHeading}>Put intori on your family screen</h1>
                   <p className={styles.faqIntro}>
                     Your calendar tells you what you have to do. intori gives you something to look
@@ -103,6 +145,16 @@ const FamilyScreenPage: NextPage = () => {
                 <li className={guideStyles.step}>
                   <span className={guideStyles.stepNum} aria-hidden="true">1</span>
                   <div>
+                    <h2 className={guideStyles.stepTitle}>Get intori</h2>
+                    <p className={guideStyles.stepBody}>
+                      Free for 21 days, starting when you finish setup. No card up front.
+                    </p>
+                    <GetIntori qr={qr} />
+                  </div>
+                </li>
+                <li className={guideStyles.step}>
+                  <span className={guideStyles.stepNum} aria-hidden="true">2</span>
+                  <div>
                     <h2 className={guideStyles.stepTitle}>Copy your intori link</h2>
                     <p className={guideStyles.stepBody}>
                       In intori, open Week, then Calendars and displays, and copy your private link.
@@ -111,7 +163,7 @@ const FamilyScreenPage: NextPage = () => {
                   </div>
                 </li>
                 <li className={guideStyles.step}>
-                  <span className={guideStyles.stepNum} aria-hidden="true">2</span>
+                  <span className={guideStyles.stepNum} aria-hidden="true">3</span>
                   <div>
                     <h2 className={guideStyles.stepTitle}>Add it to your screen</h2>
                     <p className={guideStyles.stepBody}>
@@ -157,5 +209,3 @@ const FamilyScreenPage: NextPage = () => {
     </>
   )
 }
-
-export default FamilyScreenPage

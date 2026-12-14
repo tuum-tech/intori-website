@@ -6,6 +6,7 @@ import {
 } from '@/lib/publicPicks'
 import { SITE_URL } from '@/lib/seo'
 import { RALEIGH_WINTER_PATH } from '@/lib/raleighGuides'
+import { WINTER_GUIDE_PATHS } from '@/lib/winterGuides'
 
 // Cache the complete XML with ISR. A failed refresh throws and Next keeps the
 // last successful response; a cold failure never publishes a reduced sitemap.
@@ -27,6 +28,7 @@ const staticRoutes = [
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { path: '/terms-of-use', priority: '0.3', changefreq: 'yearly' },
   { path: RALEIGH_WINTER_PATH, priority: '0.8', changefreq: 'weekly' },
+  ...WINTER_GUIDE_PATHS.map(path => ({ path, priority: '0.8', changefreq: 'weekly' })),
 ]
 
 function escapeXml(value: string) {

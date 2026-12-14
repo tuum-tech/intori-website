@@ -6,7 +6,7 @@ import {
   parsePublicPicksWeek, weekIsIndexable, type PublicPickItem, type PublicPicksWeek,
 } from './publicPicks'
 import { buildListingPageProps, buildMetroPageProps, buildSaturdayShortlist, eventJsonLd } from './publicPicksView'
-import { appStoreUrl, guideWebUrl, RALEIGH_SATURDAY_CAMPAIGN, RALEIGH_WINTER_CAMPAIGN } from './appLinks'
+import { appStoreUrl, guideWebUrl, ATLANTA_WINTER_CAMPAIGN, ORLANDO_WINTER_CAMPAIGN, RALEIGH_SATURDAY_CAMPAIGN, RALEIGH_WINTER_CAMPAIGN, TAMPA_WINTER_CAMPAIGN } from './appLinks'
 
 const now = new Date('2026-11-05T14:00:00Z')
 function week(slug = 'nashville'): PublicPicksWeek {
@@ -101,8 +101,11 @@ test('XML route returns a complete sitemap with canonical URLs', async t => {
   const xml = await response.text()
   assert.match(xml, /<loc>https:\/\/intori.com\/<\/loc>/)
   assert.match(xml, /<loc>https:\/\/intori.com\/things-to-do-with-kids\/nashville<\/loc>/)
-  assert.equal((xml.match(/<loc>/g) ?? []).length, 18)
+  assert.equal((xml.match(/<loc>/g) ?? []).length, 21)
   assert.match(xml, /<loc>https:\/\/intori.com\/things-to-do-with-kids\/raleigh-durham\/winter-break<\/loc>/)
+  for (const metro of ['atlanta', 'orlando', 'tampa-bay']) {
+    assert.match(xml, new RegExp(`<loc>https://intori.com/things-to-do-with-kids/${metro}/winter-break</loc>`))
+  }
   assert.doesNotMatch(xml, /<lastmod>/)
 })
 
@@ -146,7 +149,7 @@ test('Cape Fear Museum planetarium listings use admission and reservation facts'
 })
 
 test('guide campaign links preserve their separate web and App Store identifiers', () => {
-  for (const campaign of [RALEIGH_SATURDAY_CAMPAIGN, RALEIGH_WINTER_CAMPAIGN]) {
+  for (const campaign of [RALEIGH_SATURDAY_CAMPAIGN, RALEIGH_WINTER_CAMPAIGN, ATLANTA_WINTER_CAMPAIGN, ORLANDO_WINTER_CAMPAIGN, TAMPA_WINTER_CAMPAIGN]) {
     const web = new URL(guideWebUrl(campaign))
     assert.equal(web.searchParams.get('utm_source'), 'intori_com')
     assert.equal(web.searchParams.get('utm_campaign'), campaign.web)

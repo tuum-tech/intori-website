@@ -5,6 +5,7 @@ import { INDEXNOW_ENDPOINT, INDEXNOW_HOST, INDEXNOW_KEY, INDEXNOW_KEY_LOCATION, 
 import { collectIndexablePicksUrls } from '@/lib/publicPicks'
 import { absoluteUrl } from '@/lib/seo'
 import { RALEIGH_WINTER_PATH } from '@/lib/raleighGuides'
+import { WINTER_GUIDE_PATHS } from '@/lib/winterGuides'
 
 // Daily Vercel cron (vercel.json): sends every indexable picks URL to
 // IndexNow. Vercel calls it with "Authorization: Bearer <CRON_SECRET>"; with no
@@ -29,8 +30,9 @@ export default async function indexNow(req: NextApiRequest, res: NextApiResponse
 
   let urlList: string[]
   try {
-    const entries = await collectIndexablePicksUrls({ max: INDEXNOW_MAX_URLS - 1 })
-    urlList = [absoluteUrl(RALEIGH_WINTER_PATH), ...entries.map(entry => absoluteUrl(entry.path))]
+    const guides = [RALEIGH_WINTER_PATH, ...WINTER_GUIDE_PATHS]
+    const entries = await collectIndexablePicksUrls({ max: INDEXNOW_MAX_URLS - guides.length })
+    urlList = [...guides.map(path => absoluteUrl(path)), ...entries.map(entry => absoluteUrl(entry.path))]
   } catch {
     return res.status(503).json({ error: 'picks_unavailable' })
   }

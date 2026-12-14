@@ -63,6 +63,9 @@ export type AppStoreSurface =
   | 'picks-rdu-winter'
   | 'family-screen' // the Get intori step on /family-screen
   | 'family-screen-qr'
+  | 'picks-atl-winter'
+  | 'picks-orl-winter'
+  | 'picks-tpa-winter'
 
 export function appStoreUrl(ct: AppStoreSurface = 'website'): string {
   if (!HAS_APP_ANALYTICS_TOKEN) return APP_STORE_LISTING_URL
@@ -118,11 +121,17 @@ export const RALEIGH_SATURDAY_CAMPAIGN = { web: 'guide_rdu_sat', appStore: 'pick
 export const RALEIGH_WINTER_CAMPAIGN = { web: 'guide_rdu_winter', appStore: 'picks-rdu-winter' } as const
 export const FAQ_PRICING_CAMPAIGN = { web: 'faq_pricing', appStore: 'faq-pricing' } as const
 export const FAMILY_SCREEN_CAMPAIGN = { web: 'family_screen', appStore: 'family-screen' } as const
+export const ATLANTA_WINTER_CAMPAIGN = { web: 'guide_atl_winter', appStore: 'picks-atl-winter' } as const
+export const ORLANDO_WINTER_CAMPAIGN = { web: 'guide_orl_winter', appStore: 'picks-orl-winter' } as const
+export const TAMPA_WINTER_CAMPAIGN = { web: 'guide_tpa_winter', appStore: 'picks-tpa-winter' } as const
 export type GuideCampaign =
   | typeof FAQ_PRICING_CAMPAIGN
   | typeof RALEIGH_SATURDAY_CAMPAIGN
   | typeof RALEIGH_WINTER_CAMPAIGN
   | typeof FAMILY_SCREEN_CAMPAIGN
+  | typeof ATLANTA_WINTER_CAMPAIGN
+  | typeof ORLANDO_WINTER_CAMPAIGN
+  | typeof TAMPA_WINTER_CAMPAIGN
 
 export function guideWebUrl(campaign: GuideCampaign) {
   const url = new URL(APP_URL)

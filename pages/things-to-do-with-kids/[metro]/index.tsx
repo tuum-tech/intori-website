@@ -17,6 +17,7 @@ import { type MetroPageProps, buildMetroPageProps, calendarDay, emptyMetroPagePr
 import { JsonLd, SeoHead } from '@/lib/seo'
 import { RALEIGH_SATURDAY_CAMPAIGN } from '@/lib/appLinks'
 import { RALEIGH_MUSEUM, RALEIGH_WINTER_PATH } from '@/lib/raleighGuides'
+import { WINTER_GUIDES, isWinterGuideSlug, winterGuidePath } from '@/lib/winterGuides'
 
 type Params = { metro: string }
 
@@ -84,6 +85,9 @@ export default function MetroPicksPage(props: InferGetStaticPropsType<typeof get
             <h1 className={styles.h1}>{heading}</h1>
             <p className={styles.lede}>{lede}</p>
             {checkedLabel ? <p className={styles.checked}>{checkedLabel}</p> : null}
+            {isWinterGuideSlug(metro.slug) && (
+              <p className={styles.crumbs}><Link href={winterGuidePath(metro.slug)}>{WINTER_GUIDES[metro.slug].title}</Link></p>
+            )}
 
             {saturday && (
               <>

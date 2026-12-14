@@ -6,6 +6,7 @@ import { PICKS_BASE_PATH, PICKS_METROS, PICKS_REVALIDATE_SECONDS, fetchPicksMetr
 import { type HubMetro, hubMetros } from '@/lib/publicPicksView'
 import { JsonLd, SeoHead, absoluteUrl } from '@/lib/seo'
 import { RALEIGH_WINTER_PATH, RALEIGH_WINTER_TITLE } from '@/lib/raleighGuides'
+import { WINTER_GUIDES, type WinterGuideSlug, winterGuidePath } from '@/lib/winterGuides'
 
 type Props = { metros: HubMetro[] }
 
@@ -56,6 +57,9 @@ export default function PicksHub({ metros }: InferGetStaticPropsType<typeof getS
               libraries, towns and parks, with times, ages, cost and who runs each.
             </p>
             <p className={styles.crumbs}><Link href={RALEIGH_WINTER_PATH}>{RALEIGH_WINTER_TITLE}</Link></p>
+            {(Object.keys(WINTER_GUIDES) as WinterGuideSlug[]).map(slug => (
+              <p key={slug} className={styles.crumbs}><Link href={winterGuidePath(slug)}>{WINTER_GUIDES[slug].title}</Link></p>
+            ))}
             <ul className={styles.areaList}>
               {metros.map(metro => (
                 <li key={metro.slug}>

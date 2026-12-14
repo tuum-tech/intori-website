@@ -203,8 +203,8 @@ export const FAQ: FaqItem[] = [
   {
     question: "What happens if I stop paying?",
     answer: [
-      "Everything you already added stays visible in intori and on your calendar. Followed-season dates keep their last saved details.",
-      "New picks, calendar adds, Holds, date updates and reminders pause until you subscribe again. Your answers and everything you follow stay in your account."
+      "Everything you saved stays in intori and on your calendar, and the reminders you set for it still come: before a day you saved, before a date on your calendar, and before a ticket sale you asked about. Followed-season dates keep their last saved details.",
+      "New picks, new saves and Holds, calendar adds, date updates, weekend ideas and ticket alerts pause until you subscribe again. Your answers and everything you follow stay in your account."
     ]
   },
   {

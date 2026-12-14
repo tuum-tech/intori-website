@@ -589,9 +589,9 @@ export default function HomePage({ qr, trialEnds, holiday }: InferGetServerSideP
               <div className={styles.priceLapse}>
                 <h3 className={styles.priceLapseTitle}>If you stop paying</h3>
                 <p className={styles.priceLapseBody}>
-                  Everything you added stays visible in intori and on your calendar.
-                  Followed-season dates keep their last saved details. New picks, adds,
-                  updates and reminders pause until you choose a plan again.
+                  Everything you saved stays in intori and on your calendar, and the
+                  reminders you set for it still come. New picks, new saves, calendar
+                  adds, date updates and ticket alerts pause until you choose a plan again.
                 </p>
               </div>
             </div>

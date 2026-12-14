@@ -47,12 +47,12 @@ export const FAQ: FaqItem[] = [
     question: "What is intori?",
     answer: [
       PRODUCT_DEFINITION,
-      "Tell intori who you are planning for. It brings you a short list of things to do near you, with the reason each one fits. It watches for local outings, time outdoors, sports, shows, live music, and places to eat."
+      "Tell intori who you are planning for and what you look forward to. It brings you a short list of things to do near you, with the reason each one fits. It watches for local outings, time outdoors, sports, shows, live music, and places to eat."
     ]
   },
   {
     question: "Who is intori for?",
-    answer: ["Use intori to make plans for yourself, for two, or for your family. Pick Just me, Two of us, or Family in setup. Follow teams, shows and artists anytime in Interests."]
+    answer: ["Use intori to make plans for yourself, for two, or for your family. Pick Just me, Two of us, or Family in setup, then star what you look forward to. You can change it anytime in Interests."]
   },
   {
     question: "Do I have to go looking for any of this?",
@@ -64,8 +64,8 @@ export const FAQ: FaqItem[] = [
   {
     question: "How does intori work?",
     answer: [
-      "Sign in with Apple or your email and say who you are planning for. intori shows a few outings coming up near you, and you save the ones you want.",
-      "From then on, Home keeps a short list of picks near you, each with the reason it is there. Save a dated pick and intori can remind you before it. Add it to your calendar right away, or anytime from Week. A flexible day, like good hours at the park, has Hold the day, which keeps it in intori until you choose a time. Every Save and every Not for me teaches intori what fits."
+      "Sign in with Apple or your email. Say who you are planning for, star what you look forward to, and star the teams you follow. intori then shows a few outings coming up near you, and you save the ones you want.",
+      "From then on, Home shows your week near you, one pick on top and a few under it, each with the reason it is there. Add a dated pick to your calendar, or save it and add it anytime from Week. intori can remind you before it. A flexible day, like good hours at the park, has Hold the day, which keeps it in intori until you choose a time. Every add, every save and every Not for me teaches intori what fits."
     ]
   },
   {

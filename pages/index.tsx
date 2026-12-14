@@ -158,19 +158,19 @@ const HOLIDAY_OG_IMAGE = '/og/og-holiday-v10.jpg'
 const STEPS = [
   {
     title: 'Tell intori who is coming.',
-    body: 'Sign in with Apple or your email. Choose just you, the two of you, or your family, with kids’ ages if you like. Then save a few outings from this week to start.',
+    body: 'Choose just you, the two of you, or your family. Star what you look forward to, from games to outings, and the teams you follow.',
     image: '/brand/app-b26/04-interests.jpg',
     alt: 'intori Interests for a family with kids under 5 and 5 to 8, with all six turned on: Food, Sports, Shows, Music, Outings and Outdoors',
   },
   {
     title: 'A few good picks, with the reason.',
-    body: 'A short list on Home, close to you. Each pick says when, where, and why it fits, and there is a new one on top when you come back.',
+    body: 'Home shows your week near you, one pick on top and a few under it. Each says when, where, and why it fits.',
     image: '/brand/app-b28/02-detail.jpg',
     alt: 'intori details for the Raleigh Tree Lighting and Holiday Market: Friday, November 20, 5:30 PM to 8 PM at Moore Square, under a mile away, free, all ages, no sign-up, with Add to calendar, Directions and the event page',
   },
   {
-    title: 'Save the ones you will go to.',
-    body: 'Save a plan and intori can remind you before it. Put it on your calendar now, or anytime from Week.',
+    title: 'Keep the ones you will go to.',
+    body: 'Add a plan to your calendar, or save it and add it anytime from Week. intori can remind you before it.',
     image: '/brand/app-b28/05-receipt.jpg',
     alt: 'intori confirming the Raleigh Tree Lighting and Holiday Market, Friday, November 20 at 5:30 PM, was sent to Apple Calendar, with a reminder turned on for November 19 at 8 PM',
   },
@@ -187,7 +187,7 @@ const WHY_CARDS = [
   },
   {
     title: 'Better every week.',
-    body: 'Every Save and every “Not for me” teaches intori what fits, so the next picks are closer.',
+    body: 'Every add, every save and every “Not for me” teaches intori what fits.',
   },
   {
     title: 'No ads. Nothing sold.',

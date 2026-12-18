@@ -214,7 +214,31 @@ const LEDE = 'Story times, festivals and family events from local libraries, tow
 
 // ─── Metro page ────────────────────────────────────────
 
+export type DropInInfo = {
+  until: number
+  lastEntry: number | null
+  endLabel: string
+  entryLabel: string | null
+}
+
+export function dropInInfo(item: PublicPickItem): DropInInfo | null {
+  if (!item.dropIn || !item.endIso) return null
+  const entry = item.dropIn.lastEntryIso
+  const label = (iso: string) => {
+    const time = zonedTime(iso, item.timeZone)
+    const day = zonedDate(time)
+    return clockLabel(time) + (day === item.localDate ? '' : ' on ' + calendarDay(day).date)
+  }
+  return {
+    until: Math.min(Date.parse(item.endIso), Date.parse(item.expiresAtIso)),
+    lastEntry: entry ? Date.parse(entry) : null,
+    entryLabel: entry ? label(entry) : null,
+    endLabel: label(item.endIso),
+  }
+}
+
 export type PickCardView = {
+  dropIn: DropInInfo | null
   id: string
   href: string
   title: string
@@ -248,6 +272,7 @@ function cardView(metroSlug: string, item: PublicPickItem): PickCardView {
   return {
     id: item.id,
     href: listingPath(metroSlug, item),
+    dropIn: dropInInfo(item),
     title: item.title,
     dateTime: item.timePrecision === 'instant' && item.startIso ? item.startIso : item.localDate,
     time: time.main,
@@ -380,6 +405,7 @@ export function emptyMetroPageProps(metro: { slug: string; name: string }, now: 
 // ─── Listing page ──────────────────────────────────────
 
 export type ListingPageProps = {
+  dropIn: DropInInfo | null
   metro: { slug: string; name: string }
   canonicalPath: string
   title: string
@@ -484,14 +510,16 @@ export function buildListingPageProps(week: PublicPicksWeek, item: PublicPickIte
   const cost = item.cost === 'free' ? ' Free.' : item.cost === 'paid' ? ' Paid.' : ''
   const sameDay = current
     .filter(other => other.id !== item.id && displayDate(other, weekStart) === dayKey)
+    .filter(other => !other.dropIn || (other.startIso && Date.parse(other.startIso) > Date.parse(week.generatedAt)))
     .slice(0, MORE_ON_DAY)
     .map(other => ({ href: listingPath(slug, other), time: unbroken(shortTime(other)), title: other.title, town: other.nearestTown }))
   return {
     metro: { slug, name: week.metro.name },
     canonicalPath,
+    dropIn: dropInInfo(item),
     title: item.title,
     seoTitle: `${item.title}, ${day.shortWeekday}, ${day.date} in ${metroInPhrase(week.metro.name)}`,
-    description: `${when}. ${where}.${cost} ${suits}. Run by ${item.organizer.name}.`,
+    description: `${item.dropIn ? 'Drop-in program. ' : ''}${when}. ${where}.${cost} ${suits}. Run by ${item.organizer.name}.`,
     dayCrumb: `${day.weekday}, ${day.date}`,
     facts: { when: unbroken(when), where, suits, cost: costLabel(item), signUp: signUpLink(item), organizer: item.organizer },
     checkedLabel: `${unbroken(`Checked ${checkedLabel(item.checkedAtIso, item.timeZone)}`)}. Details can change, so check their page before you go.`,
@@ -513,4 +541,3 @@ export function hubMetros(metros: ReadonlyArray<{ slug: string; name: string; it
     count: typeof metro.lineCount === 'number' ? metro.lineCount : typeof metro.itemCount === 'number' ? metro.itemCount : null,
   }))
 }
-

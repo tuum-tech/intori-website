@@ -129,6 +129,15 @@ export function parseListingParam(value: unknown): { slug: string; id: string } 
   return { slug: match[1], id: match[2] }
 }
 
+/** Only a known area's event detail path can supply a shortcut on the shared 404. */
+export function listingMetroFromPathname(pathname: string): PicksMetroInfo | null {
+  const prefix = PICKS_BASE_PATH + '/'
+  if (!pathname.startsWith(prefix)) return null
+  const parts = pathname.slice(prefix.length).replace(/\/$/, '').split('/')
+  if (parts.length !== 2 || !parseListingParam(parts[1])) return null
+  return picksMetroInfo(parts[0])
+}
+
 // ─── Parsing ───────────────────────────────────────────
 
 type Json = Record<string, unknown>

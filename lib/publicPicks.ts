@@ -47,6 +47,7 @@ export type PublicPickItem = {
   checkedAtIso: string
   /** After this the item may not be shown without a fresh read. */
   expiresAtIso: string
+  dropIn?: { lastEntryIso: string | null }
 }
 
 export type PublicPicksWindow = { fromIso: string; toIso: string }
@@ -225,7 +226,20 @@ export function parsePublicPickItem(raw: unknown): PublicPickItem | null {
   const booking = isObject(raw.booking) ? raw.booking : {}
   const bookingKind = BOOKING_KINDS.indexOf(booking.kind as PickBookingKind) !== -1 ? booking.kind as PickBookingKind : 'unknown'
 
+  // Only the public service can verify flexible arrival. A partial or
+  // contradictory extension must never fall back to a guessed closing time.
+  let dropIn: PublicPickItem['dropIn']
+  if (raw.dropIn !== undefined) {
+    if (!isObject(raw.dropIn) || !startIso || !endIso || cost === 'paid' || booking.url ||
+        (booking.kind !== 'unknown' && booking.kind !== 'none')) return null
+    const entry = raw.dropIn.lastEntryIso
+    if (entry !== null && (typeof entry !== 'string' || !instant(entry) ||
+        Date.parse(entry) <= Date.parse(startIso) || Date.parse(entry) > Date.parse(endIso))) return null
+    dropIn = { lastEntryIso: entry }
+  }
+
   return applyPickSourceFacts({
+    ...(dropIn ? { dropIn } : {}),
     id, slug, title, timePrecision, startIso, endIso,
     localDate: date,
     untilLocalDate: until && until > date ? until : null,
@@ -342,6 +356,19 @@ export function localDateIn(date: Date, timeZone: string): string {
 
 /** Items that may be shown at `now`: not expired, and not already over. A
  * page rebuilt between the endpoint's reads never lists last night's event. */
+export function picksRevalidation(items: readonly PublicPickItem[], now: Date): number {
+  let seconds = PICKS_REVALIDATE_SECONDS
+  for (const item of items) {
+    if (!item.dropIn) continue
+    for (const boundary of [item.startIso, item.dropIn.lastEntryIso, item.endIso, item.expiresAtIso]) {
+      if (boundary && Date.parse(boundary) > +now) {
+        seconds = Math.min(seconds, Math.max(1, Math.floor((Date.parse(boundary) - +now) / 1000)))
+      }
+    }
+  }
+  return seconds
+}
+
 export function currentPicks(items: readonly PublicPickItem[], now: Date): PublicPickItem[] {
   const nowMs = now.getTime()
   return items.filter(item => {

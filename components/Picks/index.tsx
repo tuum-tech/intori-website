@@ -1,4 +1,5 @@
 import React from 'react'
+import { useDropIn } from './useDropIn'
 import Link from 'next/link'
 import localFont from 'next/font/local'
 
@@ -57,6 +58,8 @@ export function PicksCta({ title, body, className, campaign }: { title: string; 
 }
 
 export function PickCard({ card }: { card: PickCardView | LibraryProgramsCardView }) {
+  const { expired, entryClosed } = useDropIn('programs' in card ? null : card.dropIn)
+  if (expired) return null
   if ('programs' in card) return (
     <li className={styles.item}>
       <span aria-hidden="true" />
@@ -79,6 +82,13 @@ export function PickCard({ card }: { card: PickCardView | LibraryProgramsCardVie
           <Link href={card.href}>{card.title}</Link>
         </h3>
         <p className={styles.where}>{card.where}</p>
+        {card.dropIn && (
+          <p className={styles.where}>
+            {entryClosed ? 'Last entry has passed.' : card.dropIn.entryLabel
+              ? `Drop-in program · Last entry at ${card.dropIn.entryLabel}`
+              : `Drop-in program · Ends at ${card.dropIn.endLabel}`}
+          </p>
+        )}
         {card.chips.length > 0 && (
           <ul className={styles.chips} aria-label="Details">
             {card.chips.map(chip => (

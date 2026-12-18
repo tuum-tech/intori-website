@@ -12,6 +12,7 @@ import {
   isMetroSlug,
   metroPath,
   picksMetroInfo,
+  picksRevalidation,
 } from '@/lib/publicPicks'
 import { type MetroPageProps, buildMetroPageProps, calendarDay, emptyMetroPageProps } from '@/lib/publicPicksView'
 import { JsonLd, SeoHead } from '@/lib/seo'
@@ -40,7 +41,7 @@ export const getStaticProps: GetStaticProps<MetroPageProps, Params> = async ({ p
   try {
     const week = await fetchPicksWeek(slug)
     if (!week) return { notFound: true, revalidate: PICKS_REVALIDATE_SECONDS }
-    return { props: buildMetroPageProps(week, now), revalidate: PICKS_REVALIDATE_SECONDS }
+    return { props: buildMetroPageProps(week, now), revalidate: picksRevalidation(week.items, now) }
   } catch (error) {
     // At build, a known metro renders its empty week (kept out of search) and
     // fills in on the next read. At runtime the throw keeps the last good page.

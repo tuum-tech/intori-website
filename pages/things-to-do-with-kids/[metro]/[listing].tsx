@@ -1,5 +1,7 @@
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from 'next'
 import Link from 'next/link'
+import { useDropIn } from '@/components/Picks/useDropIn'
+import NotFoundPage from '@/pages/404'
 
 import { PicksCta, PicksFootNote, PicksShell, picksStyles as styles } from '@/components/Picks'
 import {
@@ -42,6 +44,8 @@ export const getStaticProps: GetStaticProps<ListingPageProps, Params> = async ({
 
 export default function PickListingPage(props: InferGetStaticPropsType<typeof getStaticProps>) {
   const { metro, canonicalPath, title, seoTitle, description, dayCrumb, facts, checkedLabel, sameDay, eventJsonLd, otherMetros } = props
+  const { expired, entryClosed } = useDropIn(props.dropIn)
+  if (expired) return <NotFoundPage />
   return (
     <>
       <SeoHead title={seoTitle} description={description} canonicalPath={canonicalPath} ogImageAlt="intori preview" />
@@ -55,6 +59,14 @@ export default function PickListingPage(props: InferGetStaticPropsType<typeof ge
             <h1 className={styles.h1}>{title}</h1>
             <dl className={styles.facts}>
               <div className={styles.fact}><dt>When</dt><dd>{facts.when}</dd></div>
+              {props.dropIn && (
+                <div className={styles.fact} aria-live="polite">
+                  <dt>Arrival</dt>
+                  <dd>{entryClosed ? 'Last entry has passed.' : props.dropIn.entryLabel
+                    ? `Drop-in program. Last entry at ${props.dropIn.entryLabel}.`
+                    : 'Drop-in program. No fixed start for families.'}</dd>
+                </div>
+              )}
               <div className={styles.fact}><dt>Where</dt><dd>{facts.where}</dd></div>
               <div className={styles.fact}><dt>Who it suits</dt><dd>{facts.suits}</dd></div>
               <div className={styles.fact}><dt>Cost</dt><dd>{facts.cost}</dd></div>
@@ -69,7 +81,7 @@ export default function PickListingPage(props: InferGetStaticPropsType<typeof ge
                 <dd><a href={facts.organizer.url} target="_blank" rel="noopener noreferrer">{facts.organizer.name}</a></dd>
               </div>
             </dl>
-            <p className={styles.checked}>{checkedLabel}</p>
+            <p className={styles.checked}>{entryClosed ? 'See the organizer’s page for details.' : checkedLabel}</p>
             <PicksCta
               title="Get more picks like this"
               body="intori finds plans you might enjoy and helps add the ones you choose to your calendar."

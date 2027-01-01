@@ -151,7 +151,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "Is there an Android app?",
     answer: [
-      "Not yet. On an Android phone, intori works in the browser at app.intori.co, with nothing to install.",
+      "There is no separate Android app. On Android, use intori in your browser at app.intori.co. There’s nothing to install.",
       "Sign in with the same account on any device and everything you follow is already there."
     ]
   },

@@ -27,3 +27,16 @@ test('the pricing answer gives its own routes and preserves the existing badge c
   const answer = faqJsonLd().mainEntity.find(entry => entry.name === item.question)
   assert.equal(answer?.acceptedAnswer.text, item.answer.join(' '))
 })
+
+test('the Android answer identifies the platform even when quoted on its own', () => {
+  const android = FAQ.find(item => item.question === 'Is there an Android app?')!
+  assert.match(android.answer[0], /^There is no separate Android app\./)
+  assert.match(android.answer[0], /browser at app\.intori\.co/)
+  assert.doesNotMatch(android.answer[0], /not yet|coming soon|iPhone/i)
+  const schema = faqJsonLd().mainEntity.find(entry => entry.name === android.question)
+  assert.equal(schema?.acceptedAnswer.text, android.answer.join(' '))
+  if (IOS_CHANNEL === 'appstore') {
+    const iphone = FAQ.find(item => item.question === 'Is there an iPhone app?')!
+    assert.match(iphone.answer[0], /on the App Store for iPhone/)
+  }
+})
